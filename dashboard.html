@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Plataforma de Pagos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <h1>Plataforma de Pagos</h1>
+            <div class="user-info">
+                <span id="user-display"></span>
+                <span class="balance" id="balance-display"></span>
+                <button class="btn btn-secondary btn-small" id="logout-btn">Salir <i class="fa-solid fa-right-from-bracket"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">Mi Billetera</h2>
+            </div>
+            <div class="wallet-controls">
+                <input type="number" id="money-amount" placeholder="Ej: 50000">
+                <button class="btn" id="add-money-btn"><i class="fa-solid fa-plus"></i> Agregar Dinero</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">Agregar Nuevo Servicio al Catálogo</h2>
+            </div>
+            <form id="add-service-form" class="service-form">
+                <div class="form-row">
+                    <div class="form-group"><label for="s-servicio">Servicio</label><input type="text" id="s-servicio" required placeholder="Ej: Luz Residencial"></div>
+                    <div class="form-group"><label for="s-proveedor">Proveedor</label><input type="text" id="s-proveedor" required placeholder="Ej: ElectriCo"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label for="s-plan">Plan</label><input type="text" id="s-plan" required placeholder="Ej: Básico"></div>
+                    <div class="form-group"><label for="s-precio">Precio Mensual</label><input type="number" id="s-precio" required placeholder="Ej: 45000"></div>
+                </div>
+                <button type="submit" class="btn"><i class="fa-solid fa-plus-circle"></i> Agregar Servicio</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">Catálogo de Servicios</h2>
+                <button class="btn btn-secondary" id="refresh-catalog-btn"><i class="fa-solid fa-sync"></i> Refrescar</button>
+            </div>
+            <div id="catalog-loader" class="hidden"><div class="spinner"></div></div>
+            <div id="catalog-grid" class="service-grid"></div>
+        </section>
+
+        <section id="status-card" class="card hidden">
+            <div class="card-header">
+                <h2 class="card-title">Seguimiento de la Transacción</h2>
+            </div>
+            <p><strong>Trace ID:</strong> <span id="trace-id" class="text-secondary"></span></p>
+            <div id="status-timeline"></div>
+        </section>
+        
+        <section class="card">
+            <div class="card-header">
+                 <h2 class="card-title">Historial de Transacciones</h2>
+                 <div class="tabs">
+                     <button class="tab-btn active" data-target="payments-history">Pagos</button>
+                     <button class="tab-btn" data-target="recharges-history">Recargas</button>
+                 </div>
+            </div>
+            <div id="payments-history" class="history-content">
+                <table>
+                    <thead><tr><th>Servicio</th><th>Monto</th><th>Fecha</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div id="recharges-history" class="history-content hidden">
+                 <table>
+                    <thead><tr><th>Monto Recargado</th><th>Fecha</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    
+    <div id="notification"></div>
+    <script src="app.js"></script>
+</body>
+</html>
